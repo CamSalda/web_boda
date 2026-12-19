@@ -17,6 +17,14 @@ No hay build, no hay npm, no hay que instalar nada. Se edita el HTML y se hace p
 | Enlaces de los formularios de RSVP | atributos `data-form-es` / `data-form-en` en `index.html` |
 | Punto de encuentro (Google Maps) | el botón dentro de `#logistica` en `index.html` |
 | Invitación, fondo, imagen de preview | `images/invitacion-es.jpg`, `invitacion-en.jpg`, `monstera-bg.png`, `og.jpg` |
+| Preguntas de la trivia (ES/EN, emoji, respuesta correcta) | el arreglo `QUESTIONS` al inicio de `js/trivia.js` |
+
+### La trivia
+
+`trivia.html` es un juego aparte (sin el template): nombre, preguntas con puntos por velocidad,
+y un top 3 en vivo guardado en Firestore (proyecto `trivia-boda`, colección `scores`). Cada
+celular juega una vez (`localStorage`). `trivia.html?pantalla` muestra solo el podio, para el
+proyector. Para borrar puntajes: consola de Firebase → Firestore → `scores`.
 
 ### Los dos idiomas
 

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<title>Trivia · Camilo &amp; Eli</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="¿Cuánto sabés de Camilo y Eli? Jugá la trivia de la boda y entrá al podio.">
+	<meta property="og:title" content="Trivia · Camilo &amp; Eli">
+	<meta property="og:description" content="¿Cuánto sabés de los novios? Jugá y entrá al podio. / How well do you know the couple? Play and make the podium.">
+	<meta property="og:image" content="https://bodacamiyeli.com/images/og.jpg">
+	<meta property="og:url" content="https://bodacamiyeli.com/trivia.html">
+	<link rel="icon" href="favicon.ico">
+	<link rel="apple-touch-icon" href="apple-touch-icon.png">
+	<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="css/trivia.css">
+</head>
+<body>
+
+<div class="lang"><button data-lang="es">ES</button><span>|</span><button data-lang="en">EN</button></div>
+<a class="back" href="index.html" data-t="back">← bodacamiyeli.com</a>
+
+<!-- 1. Register -->
+<section id="intro" class="screen">
+	<div class="hero-emoji">💍</div>
+	<h1 data-t="title">Trivia de Camilo &amp; Eli</h1>
+	<p class="sub" data-t="subtitle">¿Camilo, Eli, los dos o ninguno?</p>
+	<form id="join" autocomplete="off">
+		<input id="name" type="text" maxlength="30" required placeholder="Tu nombre" data-t-ph="namePh">
+		<button type="submit" class="big" data-t="play">¡Jugar! 🚀</button>
+	</form>
+	<p class="rules" data-t="rules">Respondé rápido: cuanto antes contestés bien, más puntos ganás.</p>
+	<h2 class="podium-title" data-t="top3">🏆 Top 3 en vivo</h2>
+	<div class="podium" data-podium></div>
+	<p class="players"><span data-players>–</span> <span data-t="players">jugadores</span></p>
+</section>
+
+<!-- 2. Game -->
+<section id="game" class="screen" hidden>
+	<div class="hud">
+		<span data-progress>1/10</span>
+		<span class="score"><b data-score>0</b> <span data-t="pts">pts</span></span>
+	</div>
+	<div class="timer"><div class="bar" data-bar></div></div>
+	<div class="q-emoji" data-emoji>🎉</div>
+	<h2 class="question" data-question></h2>
+	<div class="tiles">
+		<button class="tile c0" style="--i:0"><span class="shape">▲</span><span class="txt"></span></button>
+		<button class="tile c1" style="--i:1"><span class="shape">◆</span><span class="txt"></span></button>
+		<button class="tile c2" style="--i:2"><span class="shape">●</span><span class="txt"></span></button>
+		<button class="tile c3" style="--i:3"><span class="shape">■</span><span class="txt"></span></button>
+	</div>
+	<div class="verdict" data-verdict></div>
+</section>
+
+<!-- 3. Results -->
+<section id="end" class="screen" hidden>
+	<div class="hero-emoji">🎉</div>
+	<h1><span data-t="done">¡Listo,</span> <span data-endname></span>!</h1>
+	<div class="final"><b data-final>0</b> <span data-t="pts">pts</span></div>
+	<p class="sub"><span data-correct>0</span> <span data-t="correctOf">respuestas correctas de</span> <span data-total>0</span></p>
+	<p class="rank"><span data-t="rank">Puesto</span> #<b data-rank>–</b> <span data-t="of">de</span> <span data-players>–</span></p>
+	<p class="played" data-t="played" hidden>Ya jugaste desde este celular. Este fue tu resultado.</p>
+	<h2 class="podium-title" data-t="top3">🏆 Top 3 en vivo</h2>
+	<div class="podium" data-podium></div>
+	<button class="big ghost" id="share" data-t="share">Compartir 📣</button>
+</section>
+
+<!-- 4. Projector: trivia.html?pantalla -->
+<section id="pantalla" class="screen" hidden>
+	<h1 data-t="title">Trivia de Camilo &amp; Eli</h1>
+	<div class="podium large" data-podium></div>
+	<p class="players"><span data-players>–</span> <span data-t="players">jugadores</span></p>
+	<p class="cta"><span data-t="joinAt">Jugá en</span> <b>bodacamiyeli.com/trivia.html</b></p>
+</section>
+
+<canvas id="confetti"></canvas>
+<script type="module" src="js/trivia.js"></script>
+</body>
+</html>

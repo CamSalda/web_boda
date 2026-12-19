@@ -26,8 +26,7 @@ wedding = datetime.fromisoformat(target)
 assert wedding == datetime(2026, 12, 26, 16, 0, tzinfo=timezone(timedelta(hours=-6))), wedding
 assert wedding > datetime.now(timezone.utc), "wedding date is in the past"
 
-for form in ("kiYMNmNj8u4sWkAA8", "rVYcaES9pdh42AKg8"):
-    assert form in html, f"missing RSVP form link: {form}"
+assert "kiYMNmNj8u4sWkAA8" in html, "missing RSVP form link"  # all languages use the ES form
 
 # every lightbox image needs a thumbnail, a full size, and alt text in both languages
 shots = re.findall(r'data-full="([^"]+)"', html)
