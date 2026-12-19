@@ -18,14 +18,12 @@ const OPTIONS = {
 const OK = ['camilo', 'eli', 'both', 'none'];
 const QUESTIONS = [
 	{ emoji: '⚽', es: '¿Quién es muy fan del Barça?', en: 'Who is a huge Barça fan?', ok: 'camilo' },
-	{ emoji: '🎤', es: '¿Quién ganó un concurso de oratoria en la adolescencia?', en: 'Who won a public-speaking contest as a teenager?', ok: 'eli' },
 	{ emoji: '🗳️', es: '¿Quién estuvo en una presidencia estudiantil?', en: 'Who served on a student council presidency?', ok: 'both' },
 	{ emoji: '🎬', es: '¿Quién casi conoce a Angelina Jolie y Brad Pitt?', en: 'Who once almost met Angelina Jolie and Brad Pitt?', ok: 'camilo' },
 	{ emoji: '🍽️', es: '¿Quién se equivocó de restaurante en la primera cita y llegó al que no era?', en: 'Who went to the wrong restaurant on the first date?', ok: 'eli' },
 	{ emoji: '🦟', es: '¿Quién tiene una habilidad especial para matar zancudos?', en: 'Who has a special talent for killing mosquitoes?', ok: 'both' },
 	{ emoji: '🪂', es: '¿Quién ha saltado en paracaídas?', en: 'Who has gone skydiving?', ok: 'none' },
 	{ emoji: '🤝', es: '¿Quién agarró al otro de la mano por primera vez?', en: 'Who was the first to hold the other one’s hand?', ok: 'camilo' },
-	{ emoji: '🏎️', es: '¿Quién es muy fan de Rápidos y Furiosos?', en: 'Who is a huge Fast & Furious fan?', ok: 'eli' },
 	{ emoji: '🤣', es: '¿Quién hace los mejores chistes?', en: 'Who tells the best jokes?', ok: 'none' },
 	{ emoji: '👗', es: '¿Quién tiene ojo clínico para encontrar vestidos lindos en mercados de segunda?', en: 'Who has a sharp eye for pretty dresses at second-hand markets?', ok: 'camilo' },
 	{ emoji: '🪥', es: '¿Quién tiene una obsesión por lavarse los dientes?', en: 'Who is obsessed with brushing their teeth?', ok: 'eli' },
@@ -37,16 +35,13 @@ const QUESTIONS = [
 	{ emoji: '🐍', es: '¿Quién tuvo una serpiente de mascota?', en: 'Who had a pet snake?', ok: 'none' },
 	{ emoji: '🦙', es: '¿Quién tuvo una llama de mascota en su niñez?', en: 'Who had a pet llama as a child?', ok: 'camilo' },
 	{ emoji: '🍿', es: '¿Quién dura dos horas escogiendo la película?', en: 'Who takes two hours to pick the movie?', ok: 'camilo' },
-	{ emoji: '💌', es: '¿Quién invitó al otro a salir por primera vez?', en: 'Who was the first to ask the other one out?', ok: 'eli' },
 	{ emoji: '👨‍🍳', es: '¿Quién le cocinó al otro por primera vez?', en: 'Who was the first to cook for the other one?', ok: 'camilo' },
 	{ emoji: '🎶', es: '¿Quién llevó clases de marimba?', en: 'Who took marimba lessons?', ok: 'eli' },
-	{ emoji: '🤧', es: '¿Quién estuvo incapacitado varios días por una contractura… por estornudar?', en: 'Who was off sick for days after pulling a muscle… by sneezing?', ok: 'camilo' },
 	{ emoji: '🚒', es: '¿Quién soñaba con ser bombero/a?', en: 'Who dreamed of being a firefighter?', ok: 'eli' },
 	{ emoji: '🎨', es: '¿Quién llevó clases de plasticina varios años?', en: 'Who took modelling-clay classes for several years?', ok: 'camilo' },
 	{ emoji: '🌺', es: '¿Quién se iba a fugar de la casa a Hawái?', en: 'Who planned to run away from home to Hawaii?', ok: 'eli' },
 	{ emoji: '🧀', es: '¿Quién odia el queso?', en: 'Who hates cheese?', ok: 'none' },
 	{ emoji: '🦶', es: '¿Quién tiene el pie plano?', en: 'Who has flat feet?', ok: 'eli' },
-	{ emoji: '🎂', es: '¿Quién es mayor?', en: 'Who is older?', ok: 'eli' },
 	{ emoji: '🧱', es: '¿A quién le gustan los Legos?', en: 'Who loves Lego?', ok: 'eli' },
 	{ emoji: '🎢', es: '¿Quién es muy fan de las montañas rusas?', en: 'Who is a huge roller-coaster fan?', ok: 'eli' },
 ];
@@ -134,7 +129,7 @@ function show(id) {
 }
 
 // ---- game -------------------------------------------------------------------
-let name = '', i = 0, score = 0, correct = 0, t0 = 0, timerId = 0;
+let name = '', i = 0, score = 0, correct = 0, t0 = 0, timerId = 0, deck = QUESTIONS;
 const tiles = $$('.tile');
 const bar = $('[data-bar]');
 
@@ -142,6 +137,9 @@ $('#join').addEventListener('submit', (e) => {
 	e.preventDefault();
 	name = $('#name').value.trim().slice(0, 30);
 	if (!name) return;
+	// fresh random order each game (Fisher-Yates), so guests can't learn the sequence from each other
+	deck = QUESTIONS.slice();
+	for (let a = deck.length - 1; a > 0; a--) { const b = Math.floor(Math.random() * (a + 1)); [deck[a], deck[b]] = [deck[b], deck[a]]; }
 	i = 0; score = 0; correct = 0;
 	$('[data-score]').textContent = '0';
 	show('game');
@@ -149,12 +147,12 @@ $('#join').addEventListener('submit', (e) => {
 });
 
 function renderQuestionText() {
-	$('[data-question]').textContent = QUESTIONS[i][lang];
+	$('[data-question]').textContent = deck[i][lang];
 	tiles.forEach((b, k) => { $('.txt', b).textContent = OPTIONS[lang][k]; });
 }
 
 function showQuestion() {
-	const q = QUESTIONS[i];
+	const q = deck[i];
 	$('[data-progress]').textContent = `${i + 1}/${QUESTIONS.length}`;
 	const em = $('[data-emoji]');
 	em.textContent = q.emoji;
@@ -179,7 +177,7 @@ tiles.forEach((b, k) => b.addEventListener('click', () => answer(k)));
 function answer(k) {
 	clearTimeout(timerId);
 	bar.style.width = getComputedStyle(bar).width; bar.style.transition = 'none'; // freeze
-	const ok = OK.indexOf(QUESTIONS[i].ok);
+	const ok = OK.indexOf(deck[i].ok);
 	const elapsed = Math.min((performance.now() - t0) / 1000, SECONDS);
 	const right = k === ok;
 	$('.tiles').classList.add('locked');
