@@ -82,15 +82,20 @@ a.map-link { color: #1a73e8; text-decoration: underline; }
 	font-family: "Cormorant Garamond", Georgia, serif; font-size: 30px; font-weight: 500;
 	color: #4A372A; margin: 34px 0 16px;
 }
-.retos { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.retos { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
 .reto {
-	display: block; padding: 24px 18px; text-align: center; color: #4A372A; font-size: 16px; line-height: 1.4;
+	display: block; padding: 18px 16px; text-align: center; color: #4A372A; font-size: 15px; line-height: 1.35;
 	background: #fff; border: 1px solid rgba(74, 55, 42, .12); border-radius: 6px;
 	box-shadow: 0 3px 12px rgba(74, 55, 42, .08); transition: transform .2s ease, box-shadow .2s ease;
 }
 .reto:hover, .reto:focus { color: #4A372A; text-decoration: none; transform: translateY(-3px); box-shadow: 0 10px 24px rgba(74, 55, 42, .18); }
-.reto .emoji { display: block; font-size: 40px; line-height: 1; margin-bottom: 12px; }
-.reto .album { display: block; margin-top: 12px; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #3F6B4A; }
+.reto .emoji { display: block; font-size: 32px; line-height: 1; margin-bottom: 10px; }
+/* phones: one compact row per card (emoji left, text right) so several fit on screen */
+@media screen and (max-width: 600px) {
+	.retos { gap: 8px; }
+	.reto { display: flex; align-items: center; gap: 12px; text-align: left; padding: 10px 14px; }
+	.reto .emoji { font-size: 26px; margin: 0; flex: none; }
+}
 .event-wrap { text-align: center; padding: 0; background: none; }
 .event-wrap .event-col { display: inline-block; vertical-align: top; width: 30%; min-width: 220px; padding: 16px; }
 .event-wrap .event-col i { display: block; font-size: 28px; color: #3F6B4A; margin-bottom: 10px; }
