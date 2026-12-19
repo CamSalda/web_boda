@@ -24,6 +24,7 @@ const QUESTIONS = [
 	{ emoji: '🦟', es: '¿Quién tiene una habilidad especial para matar zancudos?', en: 'Who has a special talent for killing mosquitoes?', ok: 'both' },
 	{ emoji: '🪂', es: '¿Quién ha saltado en paracaídas?', en: 'Who has gone skydiving?', ok: 'none' },
 	{ emoji: '🤝', es: '¿Quién agarró al otro de la mano por primera vez?', en: 'Who was the first to hold the other one’s hand?', ok: 'camilo' },
+	{ emoji: '🏎️', es: '¿Quién es muy fan de Rápidos y Furiosos?', en: 'Who is a huge Fast & Furious fan?', ok: 'eli' },
 	{ emoji: '🤣', es: '¿Quién hace los mejores chistes?', en: 'Who tells the best jokes?', ok: 'none' },
 	{ emoji: '👗', es: '¿Quién tiene ojo clínico para encontrar vestidos lindos en mercados de segunda?', en: 'Who has a sharp eye for pretty dresses at second-hand markets?', ok: 'camilo' },
 	{ emoji: '🪥', es: '¿Quién tiene una obsesión por lavarse los dientes?', en: 'Who is obsessed with brushing their teeth?', ok: 'eli' },
@@ -52,6 +53,7 @@ const T = {
 		rules: `${QUESTIONS.length} preguntas. Respondé rápido: cuanto antes contestés bien, más puntos ganás.`, top3: '🏆 Top 3 en vivo', players: 'jugadores',
 		pts: 'pts', done: '¡Listo,', correctOf: 'respuestas correctas de', rank: 'Puesto', of: 'de',
 		played: 'Ya jugaste desde este celular. Este fue tu resultado.', share: 'Compartir 📣', joinAt: 'Jugá en', back: '← bodacamiyeli.com',
+		soon: 'La trivia se abre el día de la boda. ¡Nos vemos el 26 de diciembre!',
 		good: ['¡Correcto! 🎯', '¡Eso es! 🔥', '¡Genial! ⭐', '¡Exacto! 💃'], bad: ['Ups… 😅', 'Casi 🙈', 'No era esa 😬'], late: '¡Se acabó el tiempo! ⏰',
 		shareText: (n, p) => `${n} hizo ${p} puntos en la trivia de Camilo & Eli 💍 ¿Me ganás? bodacamiyeli.com/trivia.html`, copied: '¡Copiado! 📋',
 	},
@@ -60,6 +62,7 @@ const T = {
 		rules: `${QUESTIONS.length} questions. Answer fast: the sooner you get it right, the more points you earn.`, top3: '🏆 Live top 3', players: 'players',
 		pts: 'pts', done: 'Done,', correctOf: 'correct answers out of', rank: 'Rank', of: 'of',
 		played: 'You already played on this phone. This was your result.', share: 'Share 📣', joinAt: 'Play at', back: '← bodacamiyeli.com',
+		soon: 'The trivia opens on the wedding day. See you on 26 December!',
 		good: ['Correct! 🎯', 'Nailed it! 🔥', 'Awesome! ⭐', 'Exactly! 💃'], bad: ['Oops… 😅', 'So close 🙈', 'Not that one 😬'], late: "Time's up! ⏰",
 		shareText: (n, p) => `${n} scored ${p} points on the Camilo & Eli trivia 💍 Can you beat me? bodacamiyeli.com/trivia.html`, copied: 'Copied! 📋',
 	},
@@ -278,9 +281,14 @@ function draw() {
 }
 
 // ---- start (last, so every const above exists) --------------------------------
+// Closed until the wedding day; `?preview` opens it early for testing, `?pantalla` always works.
+const TRIVIA_OPENS = new Date('2026-12-26T00:00:00-06:00');
+const open = new Date() >= TRIVIA_OPENS || location.search.includes('preview');
 if (location.search.includes('pantalla')) {
 	show('pantalla');
 	$('.back').hidden = true;
+} else if (!open) {
+	show('soon');
 } else {
 	let played = null;
 	try { played = JSON.parse(localStorage.getItem('trivia')); } catch (e) {}
