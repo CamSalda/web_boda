@@ -54,10 +54,6 @@
 
 	document.addEventListener('DOMContentLoaded', function () {
 		setLang(document.documentElement.lang); // re-apply now that the buttons exist
-		// the trivia tab appears by itself on the wedding day (same date as TRIVIA_OPENS in js/trivia.js)
-		if (new Date() >= new Date('2026-12-26T00:00:00-06:00') || location.search.includes('preview')) {
-			document.getElementById('nav-trivia').style.display = '';
-		}
 		document.addEventListener('click', function (e) {
 			var a = e.target.closest ? e.target.closest('.lang-switch a') : null;
 			if (!a) return;
