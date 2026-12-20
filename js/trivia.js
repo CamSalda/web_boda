@@ -281,14 +281,16 @@ function draw() {
 }
 
 // ---- start (last, so every const above exists) --------------------------------
-// Closed until the wedding starts; `?preview` opens it early for testing, `?pantalla` always works.
-const TRIVIA_OPENS = new Date('2026-12-26T15:00:00-06:00');
+// Closed until 20 min before the wedding; `?preview` opens it early for testing, `?pantalla` always works.
+const TRIVIA_OPENS = new Date('2026-12-26T14:40:00-06:00');
 const open = new Date() >= TRIVIA_OPENS || location.search.includes('preview');
 if (location.search.includes('pantalla')) {
 	show('pantalla');
 	$('.back').hidden = true;
 } else if (!open) {
 	show('soon');
+	const wait = TRIVIA_OPENS - new Date();
+	if (wait < 2147483647) setTimeout(() => location.reload(), wait); // a tab left open reloads itself at opening time
 } else {
 	let played = null;
 	try { played = JSON.parse(localStorage.getItem('trivia')); } catch (e) {}

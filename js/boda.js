@@ -54,11 +54,16 @@
 
 	document.addEventListener('DOMContentLoaded', function () {
 		setLang(document.documentElement.lang); // re-apply now that the buttons exist
-		// Trivia and Fotos y retos open when the wedding starts (same moment as TRIVIA_OPENS in js/trivia.js); `?preview` opens them early
-		if (new Date() >= new Date('2026-12-26T15:00:00-06:00') || location.search.includes('preview')) {
+		// Trivia and Fotos y retos open 20 min before the wedding (same moment as TRIVIA_OPENS in js/trivia.js);
+		// `?preview` opens them early. A page left open flips by itself when the moment comes.
+		var OPENS = new Date('2026-12-26T14:40:00-06:00');
+		var openGates = function () {
 			document.getElementById('trivia').classList.add('is-open');
 			document.getElementById('fotos').classList.add('is-open');
-		}
+		};
+		var wait = OPENS - new Date();
+		if (wait <= 0 || location.search.includes('preview')) openGates();
+		else if (wait < 2147483647) setTimeout(openGates, wait); // setTimeout caps at ~24.8 days
 		document.addEventListener('click', function (e) {
 			var a = e.target.closest ? e.target.closest('.lang-switch a') : null;
 			if (!a) return;
