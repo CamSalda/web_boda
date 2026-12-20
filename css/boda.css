@@ -74,7 +74,7 @@ a.map-link { color: #1a73e8; text-decoration: underline; }
 }
 
 /* --- sections ------------------------------------------------------------ */
-#logistica, #rsvp, #faq, #internacionales, #regalos, #fotos, #peticion { padding: 70px 0; }
+#logistica, #rsvp, #faq, #internacionales, #regalos, #fotos, #peticion, #trivia { padding: 70px 0; }
 
 /* --- photos & challenges: cards linking to the shared album -------------- */
 .retos-hint { font-size: 14px; font-style: italic; color: #6B5B4C; }
@@ -286,11 +286,11 @@ button.copy.copied::after {
 .coreo iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .retos-hint a { color: #6B5B4C; text-decoration: underline; }
 
-/* --- fotos y retos: locked until the wedding starts (js/boda.js adds .fotos-open) -- */
-.fotos-gated { display: none; }
-.fotos-locked { font-size: 17px; font-weight: 600; color: #4A372A; }
-.fotos-open .fotos-gated { display: block; }
-.fotos-open .fotos-locked { display: none; }
+/* --- trivia and fotos y retos: locked until the wedding starts (js/boda.js adds .is-open) -- */
+.gated { display: none; }
+.locked { font-size: 17px; font-weight: 600; color: #4A372A; }
+.is-open .gated { display: block; }
+.is-open .locked { display: none; }
 
 /* the theme hides .animate-box until a scroll waypoint fires; a menu tap or a #section link jumps past it and the
    section stays blank (and the fade is staggered 200 ms per block). Keep everything visible, no fade. */

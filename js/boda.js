@@ -54,9 +54,10 @@
 
 	document.addEventListener('DOMContentLoaded', function () {
 		setLang(document.documentElement.lang); // re-apply now that the buttons exist
-		// Fotos y retos opens when the wedding starts (same moment as TRIVIA_OPENS in js/trivia.js); `?preview` opens it early
+		// Trivia and Fotos y retos open when the wedding starts (same moment as TRIVIA_OPENS in js/trivia.js); `?preview` opens them early
 		if (new Date() >= new Date('2026-12-26T15:00:00-06:00') || location.search.includes('preview')) {
-			document.getElementById('fotos').classList.add('fotos-open');
+			document.getElementById('trivia').classList.add('is-open');
+			document.getElementById('fotos').classList.add('is-open');
 		}
 		document.addEventListener('click', function (e) {
 			var a = e.target.closest ? e.target.closest('.lang-switch a') : null;
