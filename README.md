@@ -16,7 +16,7 @@ No hay build, no hay npm, no hay que instalar nada. Se edita el HTML y se hace p
 | Fecha del contador, idioma por defecto | `js/boda.js` |
 | Enlaces de los formularios de RSVP | atributos `data-form-es` / `data-form-en` en `index.html` |
 | Punto de encuentro (Google Maps) | el botón dentro de `#logistica` en `index.html` |
-| Invitación, fondo, imagen de preview | `images/invitacion-es.jpg`, `invitacion-en.jpg`, `monstera-bg.png`, `og.jpg` |
+| Imagen de transporte, fondo, imagen de preview | `images/transporte-es.jpg`, `transporte-en.jpg`, `monstera-bg.png`, `og.jpg` |
 | Preguntas de la trivia (ES/EN, emoji, respuesta correcta) | el arreglo `QUESTIONS` al inicio de `js/trivia.js` |
 
 ### La trivia
