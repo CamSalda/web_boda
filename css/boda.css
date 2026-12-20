@@ -74,7 +74,7 @@ a.map-link { color: #1a73e8; text-decoration: underline; }
 }
 
 /* --- sections ------------------------------------------------------------ */
-#logistica, #rsvp, #faq, #internacionales, #regalos, #fotos { padding: 70px 0; }
+#logistica, #rsvp, #faq, #internacionales, #regalos, #fotos, #peticion { padding: 70px 0; }
 
 /* --- photos & challenges: cards linking to the shared album -------------- */
 .retos-hint { font-size: 14px; font-style: italic; color: #6B5B4C; }
@@ -280,3 +280,8 @@ button.copy.copied::after {
 #internacionales .faq-list ul { list-style: none; padding: 0; margin: 0 0 6px; }
 #internacionales .faq-list ul li { margin: 0 0 8px; line-height: 1.5; }
 #internacionales .faq-list ul li b { color: #4A372A; }
+
+/* --- petición de la novia: responsive YouTube embed ----------------------- */
+.video { position: relative; max-width: 300px; aspect-ratio: 9 / 16; margin: 10px auto 0; border-radius: 6px; overflow: hidden; box-shadow: 0 6px 24px rgba(74, 55, 42, .12); }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.retos-hint a { color: #6B5B4C; text-decoration: underline; }
