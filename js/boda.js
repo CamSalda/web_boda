@@ -64,6 +64,13 @@
 			e.preventDefault();
 			setLang(a.getAttribute('data-lang'));
 		});
+		// close the phone menu when one of its links is tapped (the theme only closes it on taps outside)
+		document.addEventListener('click', function (e) {
+			if (e.target.closest && e.target.closest('#fh5co-offcanvas a')) {
+				document.body.classList.remove('overflow', 'offcanvas');
+				var t = document.querySelector('.js-fh5co-nav-toggle'); if (t) t.classList.remove('active');
+			}
+		});
 		tick();
 		setInterval(tick, 1000);
 		lightbox();

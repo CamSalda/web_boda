@@ -291,3 +291,7 @@ button.copy.copied::after {
 .fotos-locked { font-size: 17px; font-weight: 600; color: #4A372A; }
 .fotos-open .fotos-gated { display: block; }
 .fotos-open .fotos-locked { display: none; }
+
+/* the theme hides .animate-box until a scroll waypoint fires; a menu tap or a #section link jumps past it and the
+   section stays blank (and the fade is staggered 200 ms per block). Keep everything visible, no fade. */
+.js .animate-box { opacity: 1 !important; animation: none !important; }
