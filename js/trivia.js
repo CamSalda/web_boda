@@ -4,7 +4,7 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import {
 	getFirestore, collection, addDoc, serverTimestamp, query, orderBy, limit,
-	onSnapshot, getCountFromServer, where,
+	onSnapshot, getCountFromServer, where, getDocs,
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 
 // ============================== PREGUNTAS ====================================
@@ -77,6 +77,9 @@ const db = getFirestore(initializeApp({
 	appId: '1:218225158428:web:eb6d10933ef26fbf4f72d9',
 }));
 const scores = collection(db, 'scores');
+// Games saved before the trivia opened were tests: leave them out of the podium, count and rank.
+const SINCE = new Date('2026-12-26T00:00:00-06:00');
+const isReal = (r) => !r.ts || r.ts.toDate() >= SINCE;
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -112,12 +115,12 @@ function renderPodium(rows) {
 }
 function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function updateCount() {
-	getCountFromServer(scores).then((s) => $$('[data-players]').forEach((el) => { el.textContent = s.data().count; }));
+	getCountFromServer(query(scores, where('ts', '>=', SINCE))).then((s) => $$('[data-players]').forEach((el) => { el.textContent = s.data().count; }));
 }
 // ponytail: orderBy on one field needs no composite index; fetch 10 and break ties
 // (earlier submission wins) on the client.
-onSnapshot(query(scores, orderBy('points', 'desc'), limit(10)), (snap) => {
-	const rows = snap.docs.map((d) => d.data())
+onSnapshot(query(scores, orderBy('points', 'desc'), limit(20)), (snap) => {
+	const rows = snap.docs.map((d) => d.data()).filter(isReal)
 		.sort((a, b) => b.points - a.points || (a.ts?.toMillis() ?? Infinity) - (b.ts?.toMillis() ?? Infinity));
 	renderPodium(rows.slice(0, 3));
 	updateCount();
@@ -240,8 +243,13 @@ function showEnd(r, again) {
 
 async function fillRank(points) {
 	try {
-		const above = await getCountFromServer(query(scores, where('points', '>', points)));
-		$('[data-rank]').textContent = above.data().count + 1;
+		// ponytail: points and ts in one query would need a composite index, so subtract the test games here.
+		const [above, tests] = await Promise.all([
+			getCountFromServer(query(scores, where('points', '>', points))),
+			getDocs(query(scores, where('ts', '<', SINCE))),
+		]);
+		const testsAbove = tests.docs.filter((d) => d.data().points > points).length;
+		$('[data-rank]').textContent = above.data().count - testsAbove + 1;
 	} catch (err) { console.error('rank', err); }
 }
 
