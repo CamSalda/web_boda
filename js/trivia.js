@@ -282,7 +282,7 @@ function draw() {
 
 // ---- start (last, so every const above exists) --------------------------------
 // Closed until 20 min before the wedding; `?preview` opens it early for testing, `?pantalla` always works.
-const TRIVIA_OPENS = new Date('2026-12-26T14:40:00-06:00');
+const TRIVIA_OPENS = new Date('2026-12-26T00:00:00-06:00');
 const open = new Date() >= TRIVIA_OPENS || location.search.includes('preview');
 if (location.search.includes('pantalla')) {
 	show('pantalla');

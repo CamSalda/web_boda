@@ -56,7 +56,7 @@
 		setLang(document.documentElement.lang); // re-apply now that the buttons exist
 		// Trivia and Fotos y retos open 20 min before the wedding (same moment as TRIVIA_OPENS in js/trivia.js);
 		// `?preview` opens them early. A page left open flips by itself when the moment comes.
-		var OPENS = new Date('2026-12-26T14:40:00-06:00');
+		var OPENS = new Date('2026-12-26T00:00:00-06:00');
 		var openGates = function () {
 			document.getElementById('trivia').classList.add('is-open');
 			document.getElementById('fotos').classList.add('is-open');
