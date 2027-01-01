@@ -364,9 +364,15 @@
 				</div>
 			</div>
 			<div class="row">
-				<div class="col-md-10 col-md-offset-1">
-					<p id="msg-count" class="text-center retos-hint"></p>
-					<div id="msg-wall" class="msg-wall" aria-live="polite"></div>
+				<div class="col-md-8 col-md-offset-2">
+					<div id="msg-show" class="msg-show" hidden>
+						<div id="msg-stage" class="msg-stage"></div>
+						<p class="msg-nav text-center">
+							<button type="button" id="msg-prev" class="msg-arrow" aria-label="Anterior / Previous">&#8249;</button>
+							<span id="msg-count" class="retos-hint"></span>
+							<button type="button" id="msg-next" class="msg-arrow" aria-label="Siguiente / Next">&#8250;</button>
+						</p>
+					</div>
 				</div>
 			</div>
 		</div>

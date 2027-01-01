@@ -305,22 +305,28 @@ button.copy.copied::after {
 .msg-form input:focus, .msg-form textarea:focus { outline: 2px solid #3F6B4A; border-color: #3F6B4A; }
 .msg-form p { margin-top: 18px; }
 .msg-note { font-size: 18px; }
-#msg-count { margin: 36px 0 18px; }
-.msg-wall { columns: 2 300px; column-gap: 18px; }
+.msg-show { margin-top: 40px; }
+.msg-stage { display: grid; min-height: 200px; }
 .msg-card {
-	display: inline-block; width: 100%; break-inside: avoid; margin: 0 0 18px;
+	grid-area: 1 / 1; align-self: center;
 	background: #FFFDF8; border: 1px solid #EADFC9; border-left: 3px solid #3F6B4A; border-radius: 2px;
-	padding: 20px 22px; box-shadow: 0 6px 18px rgba(74, 55, 42, .08);
-	animation: msg-rise .7s cubic-bezier(.2, .7, .2, 1) both;
+	padding: 28px 30px; box-shadow: 0 6px 18px rgba(74, 55, 42, .08);
+	opacity: 0; transform: translateY(14px);
+	transition: opacity 1.4s ease, transform 1.4s ease;
 }
-.msg-card:nth-child(odd) { transform: rotate(-.4deg); }
-.msg-card:nth-child(even) { transform: rotate(.4deg); }
+.msg-card.in { opacity: 1; transform: none; }
+.msg-card.out { opacity: 0; transform: translateY(-14px); }
 .msg-card p {
-	margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere;
-	font-family: "Cormorant Garamond", Georgia, serif; font-size: 21px; line-height: 1.45; color: #4A372A;
+	margin: 0 0 14px; white-space: pre-wrap; overflow-wrap: anywhere;
+	font-family: "Cormorant Garamond", Georgia, serif; font-size: 24px; line-height: 1.45; color: #4A372A;
 }
-.msg-card p::before { content: "\201C"; color: #3F6B4A; font-size: 34px; line-height: 0; vertical-align: -12px; margin-right: 4px; }
-.msg-card footer { font-size: 14px; color: #6B5B4C; }
+.msg-card p::before { content: "\201C"; color: #3F6B4A; font-size: 38px; line-height: 0; vertical-align: -14px; margin-right: 4px; }
+.msg-card footer { font-size: 15px; color: #6B5B4C; }
 .msg-card footer b { font-weight: 600; color: #3F6B4A; }
-@keyframes msg-rise { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .msg-card { animation: none; } }
+.msg-nav { margin-top: 14px; display: flex; align-items: center; justify-content: center; gap: 16px; }
+.msg-arrow {
+	background: none; border: 1px solid #D8CBB5; border-radius: 50%; width: 38px; height: 38px;
+	font-size: 26px; line-height: 1; color: #4A372A; cursor: pointer; padding: 0 0 3px;
+}
+.msg-arrow:hover, .msg-arrow:focus { border-color: #3F6B4A; color: #3F6B4A; }
+@media (prefers-reduced-motion: reduce) { .msg-card { transition: none; } }
