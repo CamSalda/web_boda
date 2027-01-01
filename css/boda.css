@@ -321,7 +321,7 @@ button.copy.copied::after {
 	font-family: "Cormorant Garamond", Georgia, serif; font-size: 24px; line-height: 1.45; color: #4A372A;
 }
 .msg-card p::before { content: "\201C"; color: #3F6B4A; font-size: 38px; line-height: 0; vertical-align: -14px; margin-right: 4px; }
-.msg-card footer { font-size: 15px; color: #6B5B4C; }
+.msg-card footer { padding: 0; background: none; font-size: 15px; color: #6B5B4C; }
 .msg-card footer b { font-weight: 600; color: #3F6B4A; }
 .msg-nav { margin-top: 14px; display: flex; align-items: center; justify-content: center; gap: 16px; }
 .msg-arrow {

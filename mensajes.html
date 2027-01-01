@@ -62,7 +62,10 @@
 		en: { title: 'Messages for Camilo and Eli 💌', write: 'Write a message', print: 'Print / save as PDF', loading: 'Loading…', empty: 'No messages yet. Be the first to write one!', count: (n) => n === 1 ? '1 message' : n + ' messages' },
 		fr: { title: 'Messages pour Camilo et Eli 💌', write: 'Écrire un message', print: 'Imprimer / enregistrer en PDF', loading: 'Chargement…', empty: "Pas encore de messages. Soyez la première personne à écrire !", count: (n) => n === 1 ? '1 message' : n + ' messages' },
 	};
-	const nav = (navigator.language || 'es').slice(0, 2);
+	// Same rule as js/boda.js: the language chosen on the site wins over the browser's.
+	let stored = null;
+	try { stored = localStorage.getItem('lang'); } catch (e) { /* private mode */ }
+	const nav = stored || (navigator.language || 'es').slice(0, 2);
 	const lang = nav in T ? nav : 'es';
 	const t = T[lang];
 	document.documentElement.lang = lang;

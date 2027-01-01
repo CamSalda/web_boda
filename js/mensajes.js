@@ -1,6 +1,6 @@
 // Public guestbook on index.html: guests write a message and watch everyone's go by, one at a time,
 // slowly cross-fading. Newest first; a message that just arrived is shown next.
-import { addDoc, serverTimestamp, onSnapshot, query, orderBy, limit } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+import { doc, runTransaction, serverTimestamp, onSnapshot, query, orderBy, limit } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import { mensajes } from './mensajes-db.js';
 
 const $ = (id) => document.getElementById(id);
@@ -17,12 +17,17 @@ form.addEventListener('submit', async (e) => {
 	btn.disabled = true;
 	$('msg-error').hidden = true;
 	try {
-		await addDoc(mensajes, {
+		if (!navigator.onLine) throw new Error('offline');
+		// A transaction, not addDoc: offline, addDoc queues the write and never settles, so the button stayed
+		// disabled with no error. A transaction fails instead, and leaves nothing queued to duplicate on a retry.
+		const data = {
 			name: $('msg-name').value.trim(),
 			text: $('msg-text').value.trim(),
 			lang: lang(),
 			ts: serverTimestamp(),
-		});
+		};
+		const ref = doc(mensajes);
+		await runTransaction(mensajes.firestore, async (tx) => { tx.set(ref, data); });
 		form.reset();
 		$('msg-done').hidden = false;
 		setTimeout(() => { $('msg-done').hidden = true; }, 6000);
