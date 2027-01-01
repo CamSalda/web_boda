@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Mensajes para Camilo y Eli</title>
+	<meta name="description" content="El libro de firmas de la boda de Camilo y Eli: todos los mensajes de sus invitados.">
+	<link rel="icon" href="favicon.ico">
+	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Work+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+	<style>
+		* { box-sizing: border-box; }
+		body { margin: 0; background: #FDF9F0; color: #6B5B4C; font: 300 17px/1.6 "Work Sans", sans-serif; }
+		main { max-width: 1040px; margin: 0 auto; padding: 48px 16px 64px; }
+		h1 { font: 400 46px/1.1 "Cormorant Garamond", Georgia, serif; color: #4A372A; text-align: center; margin: 0 0 6px; }
+		.sub { text-align: center; margin: 0 0 28px; font-size: 15px; }
+		.bar { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 36px; }
+		.btn { font: 400 14px "Work Sans", sans-serif; letter-spacing: 1px; background: #4A372A; color: #FDF9F0; border: 1px solid #4A372A; border-radius: 2px; padding: 11px 22px; cursor: pointer; text-decoration: none; }
+		.btn:hover, .btn:focus { background: #3F6B4A; border-color: #3F6B4A; color: #fff; }
+		.btn.ghost { background: none; color: #4A372A; }
+		.wall { columns: 3 280px; column-gap: 18px; }
+		.card {
+			display: inline-block; width: 100%; break-inside: avoid; margin: 0 0 18px;
+			background: #FFFDF8; border: 1px solid #EADFC9; border-left: 3px solid #3F6B4A; border-radius: 2px;
+			padding: 20px 22px; box-shadow: 0 6px 18px rgba(74, 55, 42, .08);
+			animation: rise 1.2s ease both;
+		}
+		.card:nth-child(odd) { transform: rotate(-.4deg); }
+		.card:nth-child(even) { transform: rotate(.4deg); }
+		.card p { margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 21px/1.45 "Cormorant Garamond", Georgia, serif; color: #4A372A; }
+		.card p::before { content: "\201C"; color: #3F6B4A; font-size: 34px; line-height: 0; vertical-align: -12px; margin-right: 4px; }
+		.card footer { font-size: 14px; }
+		.card footer b { font-weight: 600; color: #3F6B4A; }
+		.note { text-align: center; }
+		@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; } }
+		@media (prefers-reduced-motion: reduce) { .card { animation: none; } }
+		@media print {
+			body { background: #fff; }
+			.bar { display: none; }
+			main { padding-top: 0; max-width: none; }
+			.wall { columns: 2; }
+			.card { box-shadow: none; transform: none; animation: none; }
+		}
+	</style>
+</head>
+<body>
+<main>
+	<h1 id="title">Mensajes para Camilo y Eli 💌</h1>
+	<p class="sub" id="count"></p>
+	<div class="bar">
+		<a class="btn" id="write" href="index.html#mensajes">Escribir un mensaje</a>
+		<button class="btn ghost" id="print" type="button">Imprimir / guardar PDF</button>
+	</div>
+	<p class="note" id="status">Cargando…</p>
+	<section class="wall" id="wall"></section>
+</main>
+<script type="module">
+	import { onSnapshot, query, orderBy } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+	import { mensajes } from './js/mensajes-db.js';
+
+	const T = {
+		es: { title: 'Mensajes para Camilo y Eli 💌', write: 'Escribir un mensaje', print: 'Imprimir / guardar PDF', loading: 'Cargando…', empty: 'Todavía no hay mensajes. ¡Sé la primera persona en escribir!', count: (n) => n === 1 ? '1 mensaje' : n + ' mensajes' },
+		en: { title: 'Messages for Camilo and Eli 💌', write: 'Write a message', print: 'Print / save as PDF', loading: 'Loading…', empty: 'No messages yet. Be the first to write one!', count: (n) => n === 1 ? '1 message' : n + ' messages' },
+		fr: { title: 'Messages pour Camilo et Eli 💌', write: 'Écrire un message', print: 'Imprimer / enregistrer en PDF', loading: 'Chargement…', empty: "Pas encore de messages. Soyez la première personne à écrire !", count: (n) => n === 1 ? '1 message' : n + ' messages' },
+	};
+	const nav = (navigator.language || 'es').slice(0, 2);
+	const lang = nav in T ? nav : 'es';
+	const t = T[lang];
+	document.documentElement.lang = lang;
+	document.title = t.title;
+	const $ = (id) => document.getElementById(id);
+	$('title').textContent = t.title;
+	$('write').textContent = t.write;
+	$('print').textContent = t.print;
+	$('status').textContent = t.loading;
+	$('print').onclick = () => window.print();
+
+	const seen = new Set();
+	onSnapshot(query(mensajes, orderBy('ts', 'desc')), (snap) => {
+		const frag = document.createDocumentFragment();
+		let fresh = 0;
+		snap.docs.forEach((d) => {
+			const m = d.data();
+			const card = document.createElement('article');
+			card.className = 'card';
+			if (seen.has(d.id)) card.style.animation = 'none';
+			else card.style.animationDelay = Math.min(fresh++, 10) * 80 + 'ms';
+			const p = document.createElement('p');
+			p.textContent = m.text; // textContent: guest input is never parsed as HTML
+			const f = document.createElement('footer');
+			const b = document.createElement('b');
+			b.textContent = m.name;
+			f.append(b);
+			if (m.ts) f.append(' · ' + m.ts.toDate().toLocaleDateString(lang, { day: 'numeric', month: 'long', timeZone: 'America/Costa_Rica' }));
+			card.append(p, f);
+			frag.append(card);
+			seen.add(d.id);
+		});
+		$('wall').replaceChildren(frag);
+		$('count').textContent = snap.size ? t.count(snap.size) : '';
+		$('status').textContent = snap.size ? '' : t.empty;
+	}, (e) => { $('status').textContent = e.message; });
+</script>
+</body>
+</html>
