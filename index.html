@@ -57,6 +57,7 @@
 						<li id="nav-trivia"><a href="#trivia"><span class="es">Trivia 🎮</span><span class="en">Trivia 🎮</span><span class="fr">Quiz 🎮</span></a></li>
 						<li><a href="#fotos"><span class="es">Fotos y retos</span><span class="en">Photos &amp; challenges</span><span class="fr">Photos et défis</span></a></li>
 						<li><a href="#peticion"><span class="es">Petición de la novia 🙈</span><span class="en">Bride's request 🙈</span><span class="fr">Demande de la mariée 🙈</span></a></li>
+						<li><a href="#mensajes"><span class="es">Mensajes 💌</span><span class="en">Messages 💌</span><span class="fr">Messages 💌</span></a></li>
 						<li><a href="#galeria"><span class="es">Nosotros / Galería</span><span class="en">Us / Gallery</span><span class="fr">Nous / Galerie</span></a></li>
 						<li style="display:none"><a href="#rsvp"><span class="es">Confirmar</span><span class="en">RSVP</span><span class="fr">Confirmer</span></a></li>
 						<li style="display:none"><a href="#faq"><span class="es">Preguntas</span><span class="en">FAQ</span><span class="fr">Questions</span></a></li>
@@ -334,6 +335,43 @@
 		</div>
 	</div>
 
+	<div id="mensajes">
+		<div class="container">
+			<div class="row animate-box">
+				<div class="col-md-8 col-md-offset-2 text-center fh5co-heading">
+					<h2><span class="es">Mensajes para los novios 💌</span><span class="en">Messages for the couple 💌</span><span class="fr">Messages pour les mariés 💌</span></h2>
+					<p>
+						<span class="es">Dejanos unas palabras: un recuerdo, un consejo o un deseo. Este es nuestro libro de firmas: tu mensaje queda aquí, junto a los de todos.</span>
+						<span class="en">Leave us a few words: a memory, a piece of advice or a wish. This is our guestbook: your message stays here, next to everyone else's.</span><span class="fr">Laissez-nous quelques mots : un souvenir, un conseil ou un vœu. C'est notre livre d'or : votre message reste ici, à côté de ceux de tous les autres.</span>
+					</p>
+				</div>
+			</div>
+			<div class="row animate-box">
+				<div class="col-md-6 col-md-offset-3">
+					<form id="msg-form" class="msg-form">
+						<label for="msg-name"><span class="es">Tu nombre</span><span class="en">Your name</span><span class="fr">Votre nom</span></label>
+						<input id="msg-name" type="text" maxlength="80" required autocomplete="name">
+						<label for="msg-text"><span class="es">Tu mensaje</span><span class="en">Your message</span><span class="fr">Votre message</span></label>
+						<textarea id="msg-text" rows="6" maxlength="2000" required></textarea>
+						<p class="text-center"><button type="submit" class="btn btn-default btn-sm"><span class="es">Enviar 💚</span><span class="en">Send 💚</span><span class="fr">Envoyer 💚</span></button></p>
+					</form>
+					<p id="msg-done" class="msg-note text-center" hidden>
+						<span class="es">¡Gracias! Tu mensaje ya está en el libro 💚</span><span class="en">Thank you! Your message is in the book 💚</span><span class="fr">Merci ! Votre message est dans le livre d'or 💚</span>
+					</p>
+					<p id="msg-error" class="msg-note text-center" hidden>
+						<span class="es">No se pudo enviar. Revisá tu conexión e intentá de nuevo.</span><span class="en">It couldn't be sent. Check your connection and try again.</span><span class="fr">L'envoi a échoué. Vérifiez votre connexion et réessayez.</span>
+					</p>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-10 col-md-offset-1">
+					<p id="msg-count" class="text-center retos-hint"></p>
+					<div id="msg-wall" class="msg-wall" aria-live="polite"></div>
+				</div>
+			</div>
+		</div>
+	</div>
+
 	<div id="galeria" class="fh5co-section-gray">
 		<div class="container">
 			<div class="row">
@@ -598,5 +636,6 @@
 	<script src="js/jquery.waypoints.min.js"></script>
 	<script src="js/jquery.stellar.min.js"></script>
 	<script src="js/main.js"></script>
+	<script type="module" src="js/mensajes.js"></script>
 	</body>
 </html>
